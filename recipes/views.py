@@ -13,7 +13,7 @@ def recipe_list(request):
     page_obj = paginator.get_page(request.GET.get('page'))
     return render(request, 'recipes/recipe_list.html', {'page_obj': page_obj})
 
-def recipe_detail(request, pk):
+def recipe_detail(request, pk): #а втоматчески проверяет наличие рецепта 
     recipe = get_object_or_404(Recipe.objects.select_related('category', 'author'), pk=pk)
     return render(request, 'recipes/recipe_detail.html', {'recipe': recipe})
 
@@ -49,8 +49,16 @@ def recipe_edit(request, pk):
     if request.method == 'POST':
         form = RecipeForm(request.POST, request.FILES, instance=recipe)
         if form.is_valid():
-            form.save()
+            form.save() #cсоздает новую запись
             return redirect('recipe_detail', pk=recipe.pk)
     else:
         form = RecipeForm(instance=recipe)
     return render(request, 'recipes/recipe_form.html', {'form': form, 'title': 'Редактировать рецепт'})
+
+# удал рецепт (через POST)
+def recipe_delete(request, pk):
+    recipe = get_object_or_404(Recipe, pk=pk)
+    if request.method == 'POST':
+        recipe.delete()
+        return redirect('recipe_list')
+    return redirect('recipe_detail', pk=recipe.pk)

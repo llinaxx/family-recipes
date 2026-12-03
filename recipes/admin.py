@@ -3,8 +3,8 @@ from .models import Category, Author, Recipe
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name') # Столбцы в списке
-    search_fields = ('name',)     # Поиск по названию
+    list_display = ('id', 'name') # столбцы в списке
+    search_fields = ('name',)     # поиск по названию
 
 @admin.register(Author)
 class AuthorAdmin(admin.ModelAdmin):
@@ -13,9 +13,9 @@ class AuthorAdmin(admin.ModelAdmin):
 
 @admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
-    # Отображаем название, категорию, автора и время
+    # название, категорию, автора и время
     list_display = ('id', 'title', 'category', 'author', 'cooking_time', 'image')
-    # Добавляем фильтры справа
+    # фильтры
     list_filter = ('category', 'author') 
-    # Поиск по названию и ингредиентам
+    # поиск по названию и ингредиентам
     search_fields = ('title', 'ingredients')

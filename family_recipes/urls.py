@@ -10,7 +10,8 @@ urlpatterns = [
     path('menu/', views.recipe_list, name='recipe_list'),
     path('recipe/new/', views.recipe_create, name='recipe_create'), # Новый маршрут
     path('recipe/<int:pk>/', views.recipe_detail, name='recipe_detail'),
-    path('recipe/<int:pk>/edit/', views.recipe_edit, name='recipe_edit'), # Новый маршрут
+    path('recipe/<int:pk>/edit/', views.recipe_edit, name='recipe_edit'),
+    path('recipe/<int:pk>/delete/', views.recipe_delete, name='recipe_delete'), # Новый маршрут
     path('search/', views.recipe_search, name='recipe_search'),
     path('stats/', views.statistics, name='statistics'),
 ]

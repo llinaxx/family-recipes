@@ -21,7 +21,7 @@ class Recipe(models.Model):
     cooking_time = models.PositiveIntegerField(help_text="Время в минутах", verbose_name="Время готовки")
     ingredients = models.TextField(verbose_name="Ингредиенты")
     instructions = models.TextField(verbose_name="Инструкция")
-    # НОВОЕ ПОЛЕ ДЛЯ КАРТИНКИ
+
     image = models.ImageField(upload_to='recipes/', blank=True, null=True, verbose_name="Фото блюда")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 

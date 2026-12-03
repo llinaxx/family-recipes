@@ -15,7 +15,7 @@ class RecipeForm(forms.ModelForm):
             'image': forms.FileInput(attrs={'class': 'form-control'}),
         }
 
-    # КАСТОМНАЯ ВАЛИДАЦИЯ (требование методички)
+    # валидация 
     def clean_cooking_time(self):
         cooking_time = self.cleaned_data.get('cooking_time')
         if cooking_time < 5:
