@@ -2,124 +2,89 @@
 
 {% block content %}
 <style>
-    .section-title {
-        font-size: 3.5rem;
-        text-align: center;
-        margin-top: 60px;
-        margin-bottom: 20px;
-        color: var(--bg-dark);
+    .menu-header { text-align: center; padding: 50px 20px 20px 20px; }
+    .menu-title { font-size: 3.5rem; color: var(--terra); margin: 0; text-transform: uppercase; letter-spacing: 4px; }
+
+    .category-block {
+        margin-bottom: 60px;
+    }
+
+    /* Заголовок категории (Терракотовый) */
+    .category-title {
+        font-size: 2.5rem;
+        color: var(--terra);
         text-transform: uppercase;
         letter-spacing: 2px;
-    }
-    
-    /* Категории строго по центру с красивыми линиями по бокам */
-    .category-heading { 
-        font-family: 'Playfair Display', serif; 
-        font-size: 2.4rem; 
-        color: var(--bg-dark); 
-        margin-top: 70px; 
-        margin-bottom: 40px; 
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 30px;
         text-align: center;
+        margin-bottom: 30px;
     }
-    
-    .category-heading::before,
-    .category-heading::after {
-        content: '';
-        height: 1px;
-        width: 100px;
-        background-color: var(--border-color);
-    }
-    
-    /* Центрируем сетку с блюдами */
+
+    /* Сетка для блюд */
     .recipes-grid { 
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
+        display: flex; 
+        justify-content: center; 
         gap: 40px; 
-        margin: 0 auto 40px auto;
-        max-width: 1000px;
+        flex-wrap: wrap;
     }
     
-    .recipe-card-link { text-decoration: none; display: block; width: 300px; }
-    
-    /* Карточка без времени */
+    /* Белые карточки с терракотовой рамкой */
     .recipe-card { 
-        background: #FFFFFF; 
-        border: 1px solid var(--border-color); 
-        border-radius: 8px;
-        padding: 50px 20px; /* Чуть увеличили отступы, так как текста стало меньше */
-        text-align: center; 
-        transition: all 0.4s ease; 
-        height: 100%; 
+        text-decoration: none; 
         display: flex; 
         flex-direction: column; 
-        justify-content: center; 
-        align-items: center;
-        position: relative;
+        width: 280px; 
+        background: var(--bg-cream); 
+        border-radius: 12px; 
         overflow: hidden;
+        box-shadow: 0 8px 20px rgba(192, 90, 59, 0.08); 
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: 1px solid var(--terra-light); 
     }
-    
-    /* Оранжевая полоска сверху при наведении */
-    .recipe-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 4px;
-        background-color: var(--accent);
-        transform: scaleX(0);
-        transition: transform 0.3s ease;
-    }
-    
-    .recipe-card:hover::before { transform: scaleX(1); }
     
     .recipe-card:hover { 
-        box-shadow: 0 15px 35px rgba(62, 39, 35, 0.08); 
-        transform: translateY(-5px);
-        border-color: var(--bg-dark);
+        transform: translateY(-5px); 
+        box-shadow: 0 15px 30px rgba(192, 90, 59, 0.2);
+        border-color: var(--terra);
     }
     
-    .recipe-title { 
-        color: var(--bg-dark); 
-        font-family: 'Playfair Display', serif; 
-        font-size: 1.8rem; 
-        font-weight: 600; 
-        margin: 0; 
-        transition: color 0.3s ease; 
-    }
+    .card-image { height: 200px; width: 100%; overflow: hidden; background: var(--terra-light); }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .recipe-card:hover .card-image img { transform: scale(1.05); }
     
-    .recipe-card:hover .recipe-title { 
-        color: var(--accent);
-    }
+    .card-content { padding: 20px; text-align: center; background: var(--bg-cream); }
+    
+    /* Темный текст названия, чтобы было видно */
+    .card-title { font-size: 1.3rem; color: var(--terra) !important; margin: 0; font-weight: 700; transition: color 0.3s; }
 </style>
 
-<div class="container">
-    <h1 class="section-title">Меню</h1>
-    <div style="text-align: center; margin-bottom: 40px;">
-        <a href="{% url 'recipe_create' %}" style="background: var(--bg-dark); color: white; padding: 12px 30px; text-decoration: none; text-transform: uppercase; letter-spacing: 2px;">+ Добавить рецепт</a>
-    </div>
+<div class="menu-header">
+    <h1 class="menu-title">Меню</h1>
+</div>
 
+<div class="container">
     {% regroup page_obj by category.name as category_list %}
 
     {% for category in category_list %}
-        <div class="category-group">
-            <h2 class="category-heading">{{ category.grouper }}</h2>
+        <div class="category-block">
+            <h2 class="category-title">{{ category.grouper }}</h2>
             
             <div class="recipes-grid">
                 {% for recipe in category.list %}
-                    <a href="{% url 'recipe_detail' recipe.pk %}" class="recipe-card-link">
-                        <div class="recipe-card">
-                            <h3 class="recipe-title">{{ recipe.title }}</h3>
-                            <!-- Время убрано -->
+                    <a href="{% url 'recipe_detail' recipe.pk %}" class="recipe-card">
+                        <div class="card-image">
+                            {% if recipe.image %}
+                                <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" alt="Блюдо">
+                            {% endif %}
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">{{ recipe.title }}</h3>
                         </div>
                     </a>
                 {% endfor %}
             </div>
         </div>
-    {% empty %}
-        <p class="text-center">Рецептов пока нет.</p>
     {% endfor %}
 </div>
 {% endblock %}

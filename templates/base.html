@@ -4,66 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Семейные рецепты</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-cream: #F5EFE6; 
-            --bg-dark: #3E2723;  
-            --text-dark: #3E2723; 
-            --text-cream: #F5EFE6; 
-            --accent: #D35400;   
-            --border-color: #D7CCC8;
+            --bg-peach: #FFF4EC;       /* Светлый персиковый фон */
+            --bg-cream: #FFFFFF;       /* Белые карточки для контраста */
+            --terra: #C05A3B;          /* Терракотовый (вместо коричневого) для текста и кнопок */
+            --terra-light: #FADED1;    /* Светлый персиковый для вставок */
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
-            font-family: 'Inter', sans-serif;
-            font-weight: 300;
+            background-color: var(--bg-peach);
+            color: var(--terra); /* Все буквы терракотовые */
+            font-family: 'Playfair Display', serif;
             line-height: 1.6;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
-        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; width: 100%; }
+        h1, h2, h3, h4 { color: var(--terra); font-weight: 700; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; width: 100%; }
         
-        .navbar-custom { background-color: var(--bg-dark); padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .navbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-        .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--text-cream) !important; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; }
+        /* Шапка */
+        .navbar-custom { background-color: var(--bg-cream); padding: 20px 0; border-bottom: 2px solid var(--terra-light); }
+        .navbar-inner { display: flex; justify-content: space-between; align-items: center; }
+        .navbar-brand { font-size: 1.6rem; font-weight: 700; color: var(--terra) !important; text-decoration: none; letter-spacing: 2px; text-transform: uppercase; }
         .nav-links { display: flex; gap: 30px; }
-        
-        .nav-link { 
-            color: var(--text-cream) !important; 
-            font-family: 'Inter', sans-serif; 
-            font-weight: 400; 
-            font-size: 0.85rem; 
-            text-transform: uppercase; 
-            letter-spacing: 2px; 
-            text-decoration: none; 
-            transition: color 0.3s; 
-            position: relative;
-            padding-bottom: 5px;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--accent);
-            transition: width 0.3s;
-        }
-        .nav-link:hover { color: var(--accent) !important; }
-        .nav-link:hover::after { width: 100%; }
+        .nav-link { color: var(--terra) !important; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; text-decoration: none; transition: opacity 0.3s; }
+        .nav-link:hover { opacity: 0.7; }
 
-        .main-content { flex: 1; }
+        .main-content { flex: 1; padding-bottom: 50px;}
         
-        footer { background-color: var(--bg-dark); color: var(--text-cream); padding: 40px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
-        footer p { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.6; margin: 0; }
+        /* Подвал */
+        footer { background-color: var(--bg-cream); color: var(--terra); padding: 25px 0; text-align: center; margin-top: auto; border-top: 2px solid var(--terra-light); }
+        footer p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin: 0; opacity: 0.8; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -71,7 +45,6 @@
         <div class="container navbar-inner">
             <a class="navbar-brand" href="{% url 'welcome' %}">Семейные рецепты</a>
             <div class="nav-links">
-                <a class="nav-link" href="{% url 'welcome' %}">Главная</a>
                 <a class="nav-link" href="{% url 'recipe_list' %}">Меню</a>
                 <a class="nav-link" href="{% url 'recipe_search' %}">Поиск</a>
                 <a class="nav-link" href="{% url 'statistics' %}">Статистика</a>

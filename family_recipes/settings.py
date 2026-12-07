@@ -136,3 +136,8 @@ INTERNAL_IPS = [
 # Настройки медиафайлов (для загрузки картинок)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Настройки для отображения медиафайлов
+import os
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

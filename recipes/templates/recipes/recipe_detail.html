@@ -2,102 +2,74 @@
 
 {% block content %}
 <style>
-    .recipe-header-dark {
-        background-color: var(--bg-dark);
-        color: var(--text-cream);
-        padding: 80px 20px;
-        text-align: center;
-        margin-top: -20px;
-        position: relative;
-    }
-    .back-link { display: inline-block; margin-bottom: 30px; color: var(--text-cream); text-decoration: none; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; transition: opacity 0.3s; }
-    .back-link:hover { opacity: 1; color: var(--accent); }
-    .detail-title { font-size: 4.5rem; margin-bottom: 20px; font-weight: 700; }
+    .recipe-wrapper { max-width: 900px; margin: 50px auto; background: var(--bg-cream); border-radius: 12px; box-shadow: 0 15px 40px rgba(192, 90, 59, 0.08); overflow: hidden; border: 1px solid var(--terra-light); }
     
-    /* Кнопки управления */
-    .admin-actions {
-        margin-top: 30px;
-        display: flex;
-        justify-content: center;
-        gap: 15px;
-    }
-    .btn-action {
-        padding: 8px 20px;
-        text-decoration: none;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        letter-spacing: 1px;
-        border-radius: 4px;
-        transition: 0.3s;
-    }
-    .btn-edit { background-color: transparent; border: 1px solid var(--text-cream); color: var(--text-cream); }
-    .btn-edit:hover { background-color: var(--text-cream); color: var(--bg-dark); }
+    .recipe-header { padding: 50px 40px; text-align: center; background: var(--terra-light); border-bottom: 2px solid var(--terra); }
     
-    /* Кнопка удаления (красная) */
-    .btn-delete { background-color: transparent; border: 1px solid #E74C3C; color: #E74C3C; }
-    .btn-delete:hover { background-color: #E74C3C; color: white; }
+    .recipe-title { font-size: 4rem; color: var(--terra); margin-bottom: 15px; font-weight: 700; line-height: 1.1; }
+    
+    .meta-list { display: flex; justify-content: center; gap: 30px; margin-top: 20px; flex-wrap: wrap; }
+    .meta-item { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--terra); font-weight: 600; }
+    .meta-item span { font-weight: 700; margin-left: 5px; }
 
-    .recipe-meta { display: flex; justify-content: center; gap: 50px; margin-bottom: 20px; flex-wrap: wrap; }
-    .meta-label { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-cream); opacity: 0.6; margin-bottom: 5px; }
-    .meta-value { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); }
+    /* Кнопки */
+    .admin-actions { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { padding: 12px 30px; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; border: none; text-decoration: none; border-radius: 4px; }
+    .btn-edit { background: var(--terra); color: #FFFFFF; }
+    .btn-edit:hover { opacity: 0.85; }
+    .btn-delete { background: transparent; border: 2px solid var(--terra); color: var(--terra); }
+    .btn-delete:hover { background: var(--terra); color: #FFFFFF; }
+    .btn-green { background: #27AE60; color: white; }
 
-    .recipe-body { padding: 80px 20px; background-color: var(--bg-cream); }
-    .recipe-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 60px; }
-    @media (max-width: 768px) { .recipe-grid { grid-template-columns: 1fr; gap: 40px; } }
-    .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--text-dark); margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid var(--accent); }
-    .ingredients-text { line-height: 2; font-size: 1rem; }
-    .instructions-text { line-height: 1.9; font-size: 1.1rem; }
-    .instructions-text p { margin-bottom: 20px; }
+    /* Контент */
+    .recipe-text { padding: 50px; background: var(--bg-cream); display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    @media (max-width: 768px) { .recipe-text { grid-template-columns: 1fr; } }
+    
+    .section-title { font-size: 1.8rem; color: var(--terra); margin-bottom: 20px; border-bottom: 2px solid var(--terra-light); padding-bottom: 8px; display: inline-block; }
+    
+    .ingredients-list { font-size: 1.1rem; line-height: 1.8; color: var(--terra); font-weight: 500;}
+    .instructions-text { font-size: 1.1rem; line-height: 1.9; color: var(--terra); text-align: justify; font-weight: 500;}
 </style>
 
-<div class="recipe-header-dark">
-    <a href="{% url 'recipe_list' %}" class="back-link">&larr; Вернуться к меню</a>
-    <h1 class="detail-title">{{ recipe.title }}</h1>
-    
-    <div class="recipe-meta">
-        <div class="meta-item">
-            <span class="meta-label">Категория</span>
-            <span class="meta-value">{{ recipe.category.name }}</span>
-        </div>
-        <div class="meta-item">
-            <span class="meta-label">Время</span>
-            <span class="meta-value">{{ recipe.cooking_time }} мин.</span>
-        </div>
-        {% if recipe.author %}
-        <div class="meta-item">
-            <span class="meta-label">Автор</span>
-            <span class="meta-value">{{ recipe.author.role }}</span>
-        </div>
-        {% endif %}
-    </div>
+<div class="container">
+    <div class="recipe-wrapper">
+        <div class="recipe-header">
+            <h1 class="recipe-title">{{ recipe.title }}</h1>
+            <div class="meta-list">
+                <div class="meta-item">Время: <span>{{ recipe.cooking_time }} мин.</span></div>
+                <div class="meta-item">Категория: <span>{{ recipe.category.name }}</span></div>
+                {% if recipe.author %}<div class="meta-item">Автор: <span>{{ recipe.author.role }}</span></div>{% endif %}
+            </div>
 
-    <!-- КНОПКИ РЕДАКТИРОВАНИЯ И УДАЛЕНИЯ -->
-    <div class="admin-actions">
-        <a href="{% url 'recipe_edit' recipe.pk %}" class="btn-action btn-edit">Редактировать</a>
-        
-        <!-- Удаление через POST-запрос с защитой CSRF (Вопрос 14) -->
-        <form action="{% url 'recipe_delete' recipe.pk %}" method="post" style="display:inline;" onsubmit="return confirm('Вы уверены, что хотите удалить этот рецепт?');">
-            {% csrf_token %}
-            <button type="submit" class="btn-action btn-delete">Удалить</button>
-        </form>
-    </div>
-</div>
-
-<div class="recipe-body">
-    {% if recipe.image %}
-        <div style="text-align: center; margin-bottom: 40px;">
-            <img src="{{ recipe.image.url }}" alt="{{ recipe.title }}" style="max-width: 100%; max-height: 500px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="admin-actions">
+                <a href="{% url 'recipe_edit' recipe.pk %}" class="btn btn-edit">Редактировать</a>
+                {% if not recipe.is_deleted %}
+                    <form action="{% url 'recipe_delete' recipe.pk %}" method="post" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-delete" onclick="return confirm('Скрыть рецепт?')">Удалить</button>
+                    </form>
+                {% else %}
+                    <form action="{% url 'recipe_restore' recipe.pk %}" method="post" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-green">Восстановить</button>
+                    </form>
+                {% endif %}
+            </div>
         </div>
-    {% endif %}
 
-    <div class="recipe-grid">
-        <div class="ingredients-section">
-            <h3 class="section-title">Ингредиенты</h3>
-            <div class="ingredients-text">{{ recipe.ingredients|linebreaks }}</div>
-        </div>
-        <div class="instructions-section">
-            <h3 class="section-title">Приготовление</h3>
-            <div class="instructions-text">{{ recipe.instructions|linebreaks }}</div>
+        <div class="recipe-text">
+            <div>
+                <h2 class="section-title">Ингредиенты</h2>
+                <div class="ingredients-list">
+                    {{ recipe.ingredients|linebreaks }}
+                </div>
+            </div>
+            <div>
+                <h2 class="section-title">Приготовление</h2>
+                <div class="instructions-text">
+                    {{ recipe.instructions|linebreaks }}
+                </div>
+            </div>
         </div>
     </div>
 </div>
