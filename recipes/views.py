@@ -31,16 +31,19 @@ class WelcomeView(TitleMixin, TemplateView):
 class RecipeListView(TitleMixin, ListView):
     model = Recipe
     template_name = 'recipes/recipe_list.html'
-    context_object_name = 'page_obj' # Называю page_obj, чтобы не переделывать старый шаблон
-    paginate_by = 20 # Включаю пагинацию (по 20 штук на страницу)
+    context_object_name = 'recipes'  # Меняем имя на стандартное
+    paginate_by = 20 
     title = 'Меню'
     
-    # Переопределяю get_queryset, чтобы показывать ТОЛЬКО неудаленные рецепты (is_deleted=False)
-    # И сразу делаю select_related для категорий, чтобы не нагружать базу.
     def get_queryset(self):
         return Recipe.objects.select_related('category').filter(is_deleted=False).order_by('category_id', 'id')
 
-# Страница одного рецепта (DetailView)
+    # Передаем оба варианта в контекст, чтобы шаблон точно все нашел
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['page_obj'] = context['paginator'].get_page(self.request.GET.get('page'))
+        return context
+
 class RecipeDetailView(TitleMixin, DetailView):
     model = Recipe
     template_name = 'recipes/recipe_detail.html'
