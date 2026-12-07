@@ -5,3 +5,7 @@ __pycache__/
 .vscode/
 .pytest_cache/
 .DS_Store
+
+# Pytest cache
+.pytest_cache/
+__pycache__/
