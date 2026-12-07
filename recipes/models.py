@@ -23,6 +23,7 @@ class Recipe(models.Model):
     instructions = models.TextField(verbose_name="Инструкция")
     image = models.ImageField(upload_to='recipes/', blank=True, null=True, verbose_name="Фото блюда")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    user = models.ForeignKey("auth.User", on_delete=models.SET_NULL, null=True, blank=True, verbose_name="Автор рецепта")
     
     # НОВОЕ ПОЛЕ: скрыт ли рецепт (по умолчанию False - виден)
     is_deleted = models.BooleanField(default=False, verbose_name="Удален")

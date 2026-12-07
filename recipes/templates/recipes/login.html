@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 400px; margin: 80px auto; background: var(--bg-cream); padding: 40px; border-radius: 12px; border: 1px solid var(--terra-light);">
+    <h2 style="text-align: center; color: var(--terra); margin-bottom: 30px;">Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div style="color: var(--terra);">{{ form.as_p }}</div>
+        <button type="submit" style="background: var(--terra); color: white; padding: 15px; border: none; border-radius: 6px; width: 100%; font-weight: bold; cursor: pointer;">Войти</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px; color: var(--terra);">Нет аккаунта? <a href="{% url 'register' %}" style="color: var(--orange-soft);">Зарегистрироваться</a></p>
+</div>
+{% endblock %}

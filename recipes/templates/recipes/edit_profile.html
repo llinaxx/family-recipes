@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .auth-box { 
+        max-width: 450px; 
+        margin: 60px auto; 
+        background: var(--bg-cream); 
+        padding: 40px; 
+        border-radius: 12px; 
+        border: 1px solid var(--terra-light); 
+        box-shadow: 0 10px 30px rgba(192, 90, 59, 0.05);
+    }
+    
+    /* Уменьшаем размер шрифта и добавляем запрет на перенос */
+    .auth-box h2 { 
+        text-align: center; 
+        color: var(--terra); 
+        font-size: 1.8rem; /* Уменьшили с 2rem */
+        margin-bottom: 30px; 
+        white-space: nowrap; /* Запрещаем перенос строки */
+    }
+    
+    .auth-box p {
+        margin-bottom: 20px;
+    }
+    
+    .auth-box label {
+        display: block;
+        color: var(--terra);
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .auth-box input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--terra-light);
+        border-radius: 6px;
+        font-family: 'Playfair Display', serif;
+        color: var(--terra);
+        font-size: 1rem;
+        background: #FFFFFF;
+    }
+
+    .auth-box input:focus {
+        outline: none;
+        border-color: var(--terra);
+    }
+
+    .helptext, .auth-box ul {
+        display: none !important;
+    }
+
+    .btn-submit { 
+        background: var(--terra); 
+        color: white; 
+        padding: 15px; 
+        border: none; 
+        border-radius: 6px; 
+        width: 100%; 
+        font-size: 1rem; 
+        font-weight: 700; 
+        cursor: pointer; 
+        text-transform: uppercase; 
+        letter-spacing: 1px;
+        margin-top: 10px;
+    }
+    
+    .btn-submit:hover {
+        opacity: 0.9;
+    }
+</style>
+
+<div class="auth-box">
+    <h2>Редактировать профиль</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn-submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
