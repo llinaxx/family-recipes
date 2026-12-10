@@ -1,39 +1,50 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Поиск рецептов</h1>
+<style>
+    .search-container { max-width: 800px; margin: 40px auto; background: var(--bg-cream); padding: 40px; border-radius: 12px; border: 1px solid var(--terra-light); box-shadow: 0 10px 30px rgba(192, 90, 59, 0.05); }
+    .search-title { text-align: center; color: var(--terra); font-size: 2.5rem; margin-bottom: 30px; }
+    
+    .search-form { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; align-items: center; }
+    .search-form input, .search-form select { padding: 12px; border: 1px solid var(--terra-light); border-radius: 6px; font-family: 'Playfair Display', serif; color: var(--terra); background: #FFF; flex: 1; min-width: 150px;}
+    .search-form button { background: var(--terra); color: white; padding: 12px 25px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-family: 'Playfair Display', serif;}
+    
+    .result-list { list-style: none; padding: 0; }
+    .result-item { border-bottom: 1px dashed var(--terra-light); padding: 15px 0; }
+    .result-item a { color: var(--terra); font-size: 1.3rem; font-weight: bold; text-decoration: none; }
+    .result-item a:hover { color: var(--orange-soft); }
+    .result-info { color: var(--terra); opacity: 0.8; font-size: 1rem; margin-left: 10px; }
+    
+    .pagination-box { text-align: center; margin-top: 30px; color: var(--terra); font-weight: bold;}
+</style>
 
-<form method="get" action="{% url 'recipe_search' %}">
-    <input type="text" name="q" value="{{ query }}" placeholder="Название рецепта...">
-    <input type="number" name="max_time" value="{{ max_time }}" placeholder="Макс. время (мин)">
-    <select name="sort">
-        <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Сначала новые</option>
-        <option value="fastest" {% if sort_by == 'fastest' %}selected{% endif %}>Сначала быстрые</option>
-        <option value="title" {% if sort_by == 'title' %}selected{% endif %}>По алфавиту</option>
-    </select>
-    <button type="submit">Искать</button>
-</form>
+<div class="search-container">
+    <h1 class="search-title">Поиск рецептов</h1>
+    
+    <form method="get" action="{% url 'recipe_search' %}" class="search-form">
+        <!-- Вот эти value="{{ ... }}" передают параметры обратно -->
+        <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Название рецепта...">
+        <input type="number" name="max_time" value="{{ max_time|default:'' }}" placeholder="Макс. время (мин)">
+        <select name="sort">
+            <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Сначала новые</option>
+            <option value="fastest" {% if sort_by == 'fastest' %}selected{% endif %}>Сначала быстрые</option>
+        </select>
+        <button type="submit">Искать</button>
+    </form>
 
-<hr>
+    <ul class="result-list">
+        {% for recipe in page_obj %}
+            <li class="result-item">
+                <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a>
+                <span class="result-info">({{ recipe.category.name }}, {{ recipe.cooking_time }} мин.)</span>
+            </li>
+        {% empty %}
+            <li style="text-align: center; color: var(--terra); padding: 20px;">Ничего не найдено.</li>
+        {% endfor %}
+    </ul>
 
-<ul>
-    {% for recipe in page_obj %}
-        <li>
-            <a href="{% url 'recipe_detail' recipe.pk %}">{{ recipe.title }}</a> 
-            ({{ recipe.category.name }}, {{ recipe.cooking_time }} мин.)
-        </li>
-    {% empty %}
-        <li>Ничего не найдено.</li>
-    {% endfor %}
-</ul>
-
-<div class="pagination">
-    {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}&q={{ query }}&max_time={{ max_time }}&sort={{ sort_by }}">Назад</a>
-    {% endif %}
-    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}&q={{ query }}&max_time={{ max_time }}&sort={{ sort_by }}">Вперед</a>
-    {% endif %}
+    <div class="pagination-box">
+        Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+    </div>
 </div>
 {% endblock %}

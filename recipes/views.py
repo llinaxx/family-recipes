@@ -11,8 +11,8 @@ from .forms import RecipeForm
 from .users_forms import CustomUserCreationForm, UserEditForm
 
 # --- МИКСИН ---
-# Создала свой миксин (примесь), чтобы не дублировать код с заголовками на каждой странице.
-# Он просто берет атрибут title и пихает его в контекст шаблона.
+# свой миксин (примесь)чтобы не дублировать код с заголовками на каждой странице.
+# просто берет атрибут title и пихает его в контекст шаблона.
 class TitleMixin:
     title = None
     def get_context_data(self, **kwargs):
@@ -22,17 +22,17 @@ class TitleMixin:
 
 # --- ОСНОВНЫЕ СТРАНИЦЫ ---
 
-# Главная страница (статичная, поэтому TemplateView)
+# Главная страниxrf
 class WelcomeView(TitleMixin, TemplateView):
     template_name = 'recipes/welcome.html'
     title = 'Главная'
 
-# Список рецептов (ListView идеально подходит для вывода списков)
+# Список рецептиков ListView
 class RecipeListView(TitleMixin, ListView):
     model = Recipe
     template_name = 'recipes/recipe_list.html'
     context_object_name = 'recipes'  # Меняем имя на стандартное
-    paginate_by = 20 
+    paginate_by = 20 #встроенный атрибут ListView
     title = 'Меню'
     
     def get_queryset(self):
